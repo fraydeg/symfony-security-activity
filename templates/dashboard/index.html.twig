@@ -1,20 +1,20 @@
-{% extends 'base.html.twig' %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>WELCOME TO THE DASHBOARD</h1>
 
-{% block title %}Hello DashboardController!{% endblock %}
+    {% if is_granted('ROLE_ADMIN') %}
+        <p>YOU ARE LOGGED IN AS ADMIN. YOU HAVE FULL ACCESS.</p>
+    {% elseif is_granted('ROLE_USER') %}
+        <p>YOU ARE LOGGED IN AS REGULAR USER. LIMITED ACCESS GRANTED.</p>
+    {% else %}
+        <p>YOU ARE NOT LOGGED IN.</p>
+    {% endif %}
 
-{% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/Eunice/symfony-security-activity/assignment/src/Controller/DashboardController.php</code></li>
-        <li>Your template at <code>C:/Users/Eunice/symfony-security-activity/assignment/templates/dashboard/index.html.twig</code></li>
-    </ul>
-</div>
-{% endblock %}
+    <p>CURRENT USER: {{ app.user ? app.user.userIdentifier : 'NONE' }}</p>
+</body>
+</html>
